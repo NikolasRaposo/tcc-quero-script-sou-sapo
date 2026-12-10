@@ -1,62 +1,112 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Quero Script, Sou Sapo
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plataforma online de quadrinhos feita em Laravel: os leitores leem a HQ **SouSapo** capítulo a capítulo, publicam suas próprias artes numa galeria da comunidade e conversam num fórum em tempo real feito com Livewire.
 
-## About Laravel
+Trabalho de Conclusão de Curso (TCC) do **Técnico em Informática para Internet integrado ao Ensino Médio** da **ETEC Prof. Idio Zucchi** (Bebedouro/SP), desenvolvido em equipe em 2021.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> Projeto acadêmico, mantido aqui como registro. O código reflete o que a equipe sabia e o prazo que tinha na época.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Funcionalidades
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Área pública**
+- **Página inicial** com os capítulos mais recentes e os últimos tópicos do fórum.
+- **Quadrinhos**: lista de capítulos publicados, cada um com capa.
+- **Galeria de artes da comunidade**, com busca por título.
+- **Fórum** (componente Livewire): tópicos paginados, filtro por categoria e busca por título sem recarregar a página.
+- **Sobre**: apresentação da equipe e da história do projeto.
 
-## Learning Laravel
+**Usuário autenticado** (cadastro e login com `laravel/ui`)
+- **Leitor de capítulos** em formato de livro folheável (flipbook com turn.js).
+- **Fórum**: criar tópicos com categoria, curtir/descurtir e responder tópicos.
+- **Artes**: enviar uma arte (título, descrição e imagem) para a galeria e removê-la depois.
+- **Minha conta**: editar nome, nick, bio e e-mail, escolher um avatar entre imagens predefinidas e ver a própria galeria.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Painel administrativo** (`/admin`, só para usuários com `is_admin`, interface com AdminLTE)
+- Dashboard com a lista de usuários.
+- CRUD de **capítulos** (nome, número, quantidade de páginas e upload da capa).
+- CRUD de **páginas** dos capítulos (upload da imagem de cada página).
+- CRUD de **categorias** do fórum.
+- As exclusões de capítulos, páginas e artes são lógicas (campo `status`), não apagam o registro.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Stack
 
-## Laravel Sponsors
+| Camada | Tecnologia |
+|---|---|
+| Linguagem | PHP 7.3+ / 8.0 |
+| Framework | Laravel 8 (travado em 8.73 no `composer.lock`) |
+| Componentes reativos | Livewire 2.8 |
+| Autenticação | laravel/ui 3.3 |
+| Painel admin | jeroennoten/laravel-adminlte 3.7 |
+| Leitor de HQ | turn.js (via `rudrarajiv/flipbooklaravel`) |
+| Front-end | Blade, Bootstrap, Bootstrap Icons, Sass, jQuery |
+| Build de assets | Laravel Mix 6 |
+| Banco de dados | MySQL |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Modelo de dados
 
-### Premium Partners
+```
+users ──< tweets (tópicos do fórum) ──< respostas
+  │           └──< likes >── users
+  └──< artes
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/)**
-- **[OP.GG](https://op.gg)**
+chapters ──< pages
+categorias (categorias do fórum; o tópico guarda o nome da categoria)
+```
 
-## Contributing
+- **User**: nome, nick, bio, e-mail, avatar e `is_admin`. Tem tópicos, curtidas, respostas e artes.
+- **Tweet** (tópico do fórum): título, conteúdo e categoria; pertence a um usuário e tem curtidas e respostas.
+- **Like**: liga um usuário a um tópico.
+- **Resposta**: comentário de um usuário num tópico.
+- **Arte**: título, descrição, imagem e status; pertence a um usuário.
+- **Chapter**: nome, número, quantidade de páginas, capa e status.
+- **Page**: número da página, imagem e status; pertence a um capítulo.
+- **Categoria**: título da categoria do fórum.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Como rodar localmente
 
-## Code of Conduct
+Pré-requisitos: PHP 7.3 ou 8.0 (Laravel 8), Composer, Node.js/npm e MySQL.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+# 1. Dependências
+composer install
+npm install
+npm run dev
 
-## Security Vulnerabilities
+# 2. Ambiente
+cp .env.example .env
+php artisan key:generate
+# edite DB_DATABASE, DB_USERNAME e DB_PASSWORD no .env e crie o banco no MySQL
+# para as capas e páginas da HQ, defina FILESYSTEM_DRIVER=public
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 3. Banco de dados
+php artisan migrate
+php artisan db:seed --class=UserSeeder   # cria um admin e um usuário de teste (credenciais no seeder)
+# opcional: php artisan db:seed --class=TesteSeeder (admin + categoria, tópico e resposta de exemplo)
 
-## License
+# 4. Arquivos enviados (capas e páginas)
+php artisan storage:link
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 5. Servidor
+php artisan serve
+```
+
+Acesse `http://localhost:8000`. O painel fica em `/admin` (entre com o usuário admin do seeder).
+
+## Estrutura principal
+
+- `routes/web.php`: rotas públicas, autenticadas e do admin.
+- `app/Http/Controllers`: páginas (home, quadrinhos, artes, respostas, conta) e `Admin/` (dashboard, capítulos, páginas, categorias).
+- `app/Http/Livewire/ShowTweets.php` e `resources/views/livewire/show-tweets.blade.php`: o fórum.
+- `app/Models`: modelos Eloquent.
+- `database/migrations` e `database/seeders`: esquema e dados de teste.
+- `resources/views/pages`: telas do site; `resources/views/admin`: telas do painel.
+
+## Minha participação
+
+<!-- TODO Nikolas: confirmar o que foi seu -->
+
+_A preencher._ Pistas no próprio repositório: `git shortlog -sn` mostra três pessoas commitando código, e a página **Sobre** do site descreve os papéis de cada integrante da equipe.
+
+## Licença
+
+MIT (veja `LICENSE`).
