@@ -103,12 +103,12 @@ Acesse `http://localhost:8000`. O painel fica em `/admin` (entre com o usuário 
 
 ## Minha participação
 
-Fui responsável por **toda a programação** do projeto e pela **coordenação técnica da equipe**:
+Liderei a **programação e a arquitetura** do projeto e fiz a **coordenação técnica da equipe**:
 
 - arquitetura e desenvolvimento em Laravel e Livewire: rotas, controllers, models, migrations e telas;
 - o leitor de capítulos, o fórum, a galeria de artes, a área do usuário e o painel administrativo;
 - modelagem do banco de dados (MySQL);
-- coordenação dos colegas Kayky e Victor, que contribuíram pontualmente com código.
+- coordenação dos colegas Kayky e Victor, que desenvolveram partes do código sob a minha coordenação.
 
 A parte escrita do TCC (monografia) e as artes do projeto foram feitas por outros integrantes da equipe.
 
