@@ -103,9 +103,14 @@ Acesse `http://localhost:8000`. O painel fica em `/admin` (entre com o usuário 
 
 ## Minha participação
 
-<!-- TODO Nikolas: confirmar o que foi seu -->
+Fui responsável por **toda a programação** do projeto e pela **coordenação técnica da equipe**:
 
-_A preencher._ Pistas no próprio repositório: `git shortlog -sn` mostra três pessoas commitando código, e a página **Sobre** do site descreve os papéis de cada integrante da equipe.
+- arquitetura e desenvolvimento em Laravel e Livewire: rotas, controllers, models, migrations e telas;
+- o leitor de capítulos, o fórum, a galeria de artes, a área do usuário e o painel administrativo;
+- modelagem do banco de dados (MySQL);
+- organização do trabalho dos outros integrantes que contribuíram com código.
+
+A parte escrita do TCC (monografia) e as artes do projeto foram feitas por outros integrantes da equipe.
 
 ## Licença
 
