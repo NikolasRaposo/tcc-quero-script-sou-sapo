@@ -108,7 +108,7 @@ Fui responsável por **toda a programação** do projeto e pela **coordenação 
 - arquitetura e desenvolvimento em Laravel e Livewire: rotas, controllers, models, migrations e telas;
 - o leitor de capítulos, o fórum, a galeria de artes, a área do usuário e o painel administrativo;
 - modelagem do banco de dados (MySQL);
-- organização do trabalho dos outros integrantes que contribuíram com código.
+- coordenação dos colegas Kayky e Victor, que contribuíram pontualmente com código.
 
 A parte escrita do TCC (monografia) e as artes do projeto foram feitas por outros integrantes da equipe.
 
