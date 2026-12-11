@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Livewire\ShowTweets;
 use App\Http\Controllers\HqController;
-use App\http\Controllers\ArteController;
+use App\Http\Controllers\ArteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RespostaController;
