@@ -30,6 +30,11 @@ if (!file_exists($db)) {
     }
 }
 
+// A Vercel termina o TLS na borda; sem isto o Laravel gera links http://.
+if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? 'https') === 'https') {
+    $_SERVER['HTTPS'] = 'on';
+}
+
 define('LARAVEL_START', microtime(true));
 
 $app = require __DIR__ . '/../bootstrap/app.php';
