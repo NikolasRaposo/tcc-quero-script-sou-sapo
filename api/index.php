@@ -43,7 +43,6 @@ $response = $kernel->handle($request = Illuminate\Http\Request::capture());
 if (isset($response->exception) && $response->exception) {
     $e = $response->exception;
     error_log('DEMO-ERRO ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
-    $response->headers->set('X-Demo-Erro', substr(preg_replace('/\s+/', ' ', get_class($e) . ': ' . $e->getMessage() . ' @ ' . basename($e->getFile()) . ':' . $e->getLine()), 0, 400));
 }
 $response->send();
 $kernel->terminate($request, $response);
