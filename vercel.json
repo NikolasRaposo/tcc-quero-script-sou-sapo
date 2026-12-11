@@ -3,13 +3,28 @@
   "buildCommand": "true",
   "outputDirectory": "public",
   "functions": {
-    "api/index.php": { "runtime": "vercel-php@0.5.5" }
+    "api/index.php": {
+      "runtime": "vercel-php@0.5.5",
+      "excludeFiles": "{.git/**,node_modules/**,tests/**,public/img/**,public/video/**,public/vendor/**,public/js/**,public/css/**,vendor/almasaeed2010/**,resources/js/**,resources/sass/**,package-lock.json,vercel.json}"
+    }
   },
   "routes": [
-    { "src": "/storage/(.*)", "dest": "/img/$1" },
-    { "src": "/(css|js|img|video|vendor)/(.*)", "dest": "/$1/$2" },
-    { "src": "/(favicon[.]ico|robots[.]txt|mix-manifest[.]json)", "dest": "/$1" },
-    { "src": "/(.*)", "dest": "/api/index.php" }
+    {
+      "src": "/storage/(.*)",
+      "dest": "/img/$1"
+    },
+    {
+      "src": "/(css|js|img|video|vendor)/(.*)",
+      "dest": "/$1/$2"
+    },
+    {
+      "src": "/(favicon[.]ico|robots[.]txt|mix-manifest[.]json)",
+      "dest": "/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
   ],
   "env": {
     "APP_NAME": "Quero Script, Sou Sapo",
