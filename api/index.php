@@ -21,11 +21,9 @@ if (!file_exists($db)) {
     touch($db);
     try {
         $console = require __DIR__ . '/../bootstrap/app.php';
-        $console->make(Illuminate\Contracts\Console\Kernel::class)->call('migrate', [
-            '--force' => true,
-            '--seed' => true,
-            '--seeder' => 'Database\Seeders\DemoSeeder',
-        ]);
+        $artisan = $console->make(Illuminate\Contracts\Console\Kernel::class);
+        $artisan->call('migrate', ['--force' => true]);
+        $artisan->call('db:seed', ['--force' => true, '--class' => 'Database\Seeders\DemoSeeder']);
     } catch (Throwable $e) {
         @unlink($db);
         throw $e;
