@@ -39,5 +39,10 @@ define('LARAVEL_START', microtime(true));
 
 $app = require __DIR__ . '/../bootstrap/app.php';
 $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
-$response = $kernel->handle($request = Illuminate\Http\Request::capture())->send();
+$response = $kernel->handle($request = Illuminate\Http\Request::capture());
+if (isset($response->exception) && $response->exception) {
+    $e = $response->exception;
+    error_log('DEMO-ERRO ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+}
+$response->send();
 $kernel->terminate($request, $response);
