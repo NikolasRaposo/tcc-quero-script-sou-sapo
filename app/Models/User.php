@@ -33,11 +33,11 @@ class User extends Authenticatable {
     }
 
     public function likes(){
-        return $this->hasMany(like::class);
+        return $this->hasMany(Like::class);
     }
 
     public function respostas() {
-        return $this->hasMany(Respostas::class);
+        return $this->hasMany(Resposta::class);
     }
 
     public function artes() {

@@ -23,7 +23,7 @@ class Resposta extends Model
 public function tweet()
 {
     
-    return $this->belongsTo(tweet::class);
+    return $this->belongsTo(Tweet::class);
 }
 
 }

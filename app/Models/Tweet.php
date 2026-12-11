@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class tweet extends Model
+class Tweet extends Model
 {
     use HasFactory;
 
@@ -18,7 +18,7 @@ class tweet extends Model
 
     public function likes(){
 
-        return $this->hasMany(like::class)
+        return $this->hasMany(Like::class)
 
 
                ->where(function ($query){

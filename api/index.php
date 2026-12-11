@@ -1,0 +1,40 @@
+<?php
+
+/*
+ * Entrada da demo na Vercel (runtime vercel-php).
+ *
+ * A Vercel só deixa gravar em /tmp, então o banco é um SQLite em /tmp criado
+ * com as migrations e o DemoSeeder no primeiro acesso de cada instância. Tudo
+ * o que alguém cadastrar some quando a instância é reciclada: é uma vitrine.
+ */
+
+$db = getenv('DB_DATABASE') ?: '/tmp/database.sqlite';
+foreach (['/tmp/views'] as $dir) {
+    if (!is_dir($dir)) {
+        mkdir($dir, 0777, true);
+    }
+}
+
+require __DIR__ . '/../vendor/autoload.php';
+
+if (!file_exists($db)) {
+    touch($db);
+    try {
+        $console = require __DIR__ . '/../bootstrap/app.php';
+        $console->make(Illuminate\Contracts\Console\Kernel::class)->call('migrate', [
+            '--force' => true,
+            '--seed' => true,
+            '--seeder' => 'Database\Seeders\DemoSeeder',
+        ]);
+    } catch (Throwable $e) {
+        @unlink($db);
+        throw $e;
+    }
+}
+
+define('LARAVEL_START', microtime(true));
+
+$app = require __DIR__ . '/../bootstrap/app.php';
+$kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
+$response = $kernel->handle($request = Illuminate\Http\Request::capture())->send();
+$kernel->terminate($request, $response);

@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class like extends Model
+class Like extends Model
 {
     use HasFactory;
 
@@ -21,7 +21,7 @@ class like extends Model
 
     public function tweet(){
         
-        return $this->belongsTo(tweet::class);
+        return $this->belongsTo(Tweet::class);
     }
 }
 
